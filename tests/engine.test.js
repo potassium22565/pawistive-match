@@ -14,5 +14,7 @@ test('historical ranking measures exclusion as a miss',()=>{const r=evaluate([{i
 test('empty evaluation has no fabricated rate',()=>assert.equal(evaluate([]).top3,null));
 test('hostile image schemes rejected',()=>assert.throws(()=>validateDogs([{...dogs[0],photo:'javascript:alert(1)'}])));
 
+
+test('adopter planning answers produce discussion prompts without changing match score',()=>{const base={...a,permission:'yes',housing:'house',support:'yes',experience:'some',grooming:'basic',settling:'yes',care:'yes',meet:'yes'};const plan={...base,permission:'discuss',housing:'apartment',support:'no',experience:'new',grooming:'flexible',settling:'discuss',care:'discuss',meet:'discuss'};const {discussionPoints}=await import('../js/engine.js');assert.ok(discussionPoints(plan).length>=7);assert.equal(match(dogs[0],base).score,match(dogs[0],plan).score);});
 test('multiple photo records and repository image paths validate',()=>{assert.equal(validateDogs([{...dogs[0],photo:'images/dog-1/1.jpg',photos:['images/dog-1/1.jpg','https://example.com/dog.jpg']}]).length,1);});
 test('unsafe image paths and photo arrays are rejected',()=>{assert.throws(()=>validateDogs([{...dogs[0],photo:'images/../../secret.jpg'}]));assert.throws(()=>validateDogs([{...dogs[0],photos:['javascript:alert(1)']}]));});
