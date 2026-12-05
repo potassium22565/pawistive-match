@@ -13,3 +13,6 @@ test('deterministic scores remain bounded',()=>{for(const activity of ['1','2','
 test('historical ranking measures exclusion as a miss',()=>{const r=evaluate([{id:'x',adopter:a,dogs,adoptedDogId:dogs[1].id}]);assert.equal(r.rows[0].rank,null);assert.equal(r.top3,0);});
 test('empty evaluation has no fabricated rate',()=>assert.equal(evaluate([]).top3,null));
 test('hostile image schemes rejected',()=>assert.throws(()=>validateDogs([{...dogs[0],photo:'javascript:alert(1)'}])));
+
+test('multiple photo records and repository image paths validate',()=>{assert.equal(validateDogs([{...dogs[0],photo:'images/dog-1/1.jpg',photos:['images/dog-1/1.jpg','https://example.com/dog.jpg']}]).length,1);});
+test('unsafe image paths and photo arrays are rejected',()=>{assert.throws(()=>validateDogs([{...dogs[0],photo:'images/../../secret.jpg'}]));assert.throws(()=>validateDogs([{...dogs[0],photos:['javascript:alert(1)']}]));});
