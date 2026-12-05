@@ -28,9 +28,13 @@ Homepage → 16 required single-choice questions → ranked eligible dogs → de
 
 ## Staff workspace
 
-Open admin.html. Add/edit/delete profiles, upload a photograph under 1 MB, change status, and import/export JSON. Edits are in localStorage and affect adopter mode **on the same browser and origin**. Refresh adopter mode after editing. Export dogs.json, replace data/dogs.json in GitHub, and commit to update the public data for everyone. Reset removes the local override and restores the deployed dataset. Export before resetting.
+Open `admin.html` to use the redesigned staff workspace. Search and filter dog records, create/edit profiles, update adoption status, and manage up to eight photographs per dog. Mark a primary photo; the adopter site uses it on cards and profiles. Profile fields are validated before saving. Existing single-photo records remain supported.
 
-This is a working local demo, not an authenticated staff portal. Anyone may open it; it cannot alter the repository or other people's browsers. Photographs are embedded in the export or referenced via HTTPS. Browser quota limits apply; failed saves are reported. No photo is bundled for the fictional dogs; placeholders avoid implying a real shelter listing. Never store confidential staff notes in published JSON.
+Edits are saved in this browser's localStorage only. This is a static demonstration, not a shared staff portal: there is no login, access control, or backend. Do not enter confidential shelter notes, adopter information, or private records.
+
+Use **Export publishing ZIP** to prepare a package containing `data/dogs.json`, an `images/` folder for uploaded photographs, and publishing instructions. Copy `data/dogs.json` into the repository's `data/` folder and copy the included `images/` folder into the repository root. Commit both on the branch you intend to publish. The Pages workflow copies the `images/` directory when present. HTTPS photo links are preserved. You can also export/import JSON, or re-import a ZIP produced by this dashboard.
+
+Use status `adopted` or `hold` rather than deleting a record when retaining history is important. Reset removes the local override and restores the bundled dataset. Import validates required fields, IDs, compatibility values, status, and photo references before replacing local records.
 
 ## Matching model
 
