@@ -23,6 +23,7 @@ export function evaluate(cases){
  const rows=cases.map(c=>{const r=rank(c.dogs,c.adopter),i=r.findIndex(m=>m.dog.id===c.adoptedDogId);return {caseId:c.id,rank:i<0?null:i+1,top3:i>=0&&i<3,top5:i>=0&&i<5,candidates:r.length};});
  return {rows,cases:rows.length,top3:rows.length?rows.filter(r=>r.top3).length/rows.length:null,top5:rows.length?rows.filter(r=>r.top5).length/rows.length:null};
 }
+const safePhoto=v=>typeof v==="string"&&(!v||/^https:\/\//i.test(v)||/^data:image\/(png|jpeg|webp);base64,/i.test(v)||(/^images\/[\w.-]+\/[\w.-]+$/i.test(v)&&!v.split("/").includes("..")));
 export function validateDogs(v){
  if(!Array.isArray(v)||v.length>500)throw Error('Use an array with at most 500 dog records.');
  const ids=new Set();
@@ -33,7 +34,8 @@ export function validateDogs(v){
   if(!Number.isFinite(d.maxAlone)||d.maxAlone<0||d.maxAlone>12||!Number.isFinite(d.age)||d.age<0||d.age>30)throw Error('Invalid age or alone time.');
   for(const k of ['children','cats','dogs'])if(!['yes','no','unknown'].includes(d[k]))throw Error(`Invalid ${k} compatibility.`);
   if(typeof d.medical!=='boolean'||!['available','adopted','hold'].includes(d.status))throw Error('Invalid care or status field.');
-  if(d.photo&&!/^https:\/\//i.test(d.photo)&&!/^data:image\/(png|jpeg|webp);base64,/i.test(d.photo))throw Error('Photo must be HTTPS or an uploaded PNG/JPEG/WebP.');
+  if(!safePhoto(d.photo??''))throw Error('Photo must be HTTPS, a local images/ path, or an uploaded PNG/JPEG/WebP.');
+  if(d.photos!==undefined&&(!Array.isArray(d.photos)||d.photos.length>8||!d.photos.every(safePhoto)))throw Error('A dog may have up to 8 valid photographs.');
  }
  return v;
 }
