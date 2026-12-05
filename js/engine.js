@@ -1,4 +1,20 @@
 export const WEIGHTS = Object.freeze({energy:30,alone:25,training:20,medical:15,space:10});
+export function discussionPoints(a){
+ const points=[];
+ if(a.permission!=='yes')points.push('Confirm that your housing permits a dog before pursuing adoption.');
+ if(a.housing==='apartment')points.push('Discuss apartment-specific routines, shared spaces and any building restrictions.');
+ if(a.housing==='other')points.push('Explain your living arrangement so staff can assess the environment.');
+ if(a.support!=='yes')points.push('Make a dependable backup-care plan for longer days.');
+ if(a.experience==='new')points.push('Ask about first-time dog-owner guidance and settling-in support.');
+ if(a.grooming==='regular')points.push('Review likely grooming frequency and costs.');
+ if(a.grooming==='flexible')points.push('Review each dog’s grooming needs before deciding.');
+ if(a.settling!=='yes')points.push('Discuss a realistic gradual settling-in plan.');
+ if(a.care!=='yes')points.push('Review routine and unexpected care costs with staff.');
+ if(a.meet!=='yes')points.push('Ask staff how introductions with household members and pets are arranged.');
+ if(a.medical==='discuss')points.push('Discuss what ongoing medical care would involve, if applicable.');
+ if(a.exercise!=='yes')points.push('Create a realistic daily exercise and enrichment plan.');
+ return [...new Set(points)];
+}
 export function match(d,a){
  const blocked=[],concerns=[],strengths=[];
  for(const [field,present,label] of [['children',a.children==='yes','children'],['cats',a.cats==='yes','cats'],['dogs',a.dogs==='yes','other dogs']]){
@@ -16,7 +32,7 @@ export function match(d,a){
  if(a.exercise!=='yes')concerns.push('A reliable daily exercise plan needs discussion.');
  if(a.medical==='discuss'&&d.medical)concerns.push('Review the specific medical care plan with staff.');
  const score=Math.round(Object.entries(WEIGHTS).reduce((n,[k,v])=>n+factors[k]*v,0));
- return {dog:d,score,blocked,concerns,strengths,factors,review:concerns.length>0};
+ return {dog:d,score,blocked,concerns,strengths,factors,discussion:discussionPoints(a),review:concerns.length>0};
 }
 export function rank(dogs,a){return dogs.map(d=>match(d,a)).filter(m=>!m.blocked.length).sort((x,y)=>y.score-x.score||x.dog.id.localeCompare(y.dog.id));}
 export function evaluate(cases){
