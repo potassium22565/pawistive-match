@@ -32,7 +32,7 @@ export function match(d,a){
  if(a.exercise!=='yes')concerns.push('A reliable daily exercise plan needs discussion.');
  if(a.medical==='discuss'&&d.medical)concerns.push('Review the specific medical care plan with staff.');
  const score=Math.round(Object.entries(WEIGHTS).reduce((n,[k,v])=>n+factors[k]*v,0));
- return {dog:d,score,blocked,concerns,strengths,factors,discussion:discussionPoints(a),review:concerns.length>0||discussionPoints(a).length>0};
+ return {dog:d,score,blocked,concerns,strengths,factors,discussion:discussionPoints(a),review:concerns.length>0};
 }
 export function rank(dogs,a){return dogs.map(d=>match(d,a)).filter(m=>!m.blocked.length).sort((x,y)=>y.score-x.score||x.dog.id.localeCompare(y.dog.id));}
 export function evaluate(cases){
