@@ -74,3 +74,7 @@ Historical choice agreement cannot establish welfare, long-term success, or that
 Replace the local data adapter with an authenticated backend that validates all writes, controls staff access, stores photos and retains verification history. For live AI explanations, call a server endpoint with only the verified facts, computed factors and concerns; keep API keys on that server. AI wording must never override exclusions or invent dog traits. No backend URL, secret or pretend integration is included.
 
 Before a shelter pilot, staff must verify each profile and adoption instruction, define compatibility policies, review accessibility on actual devices and validate the model against real records. The current prototype is not an official shelter service.
+
+### Match explanations
+
+The current prototype scores five recorded dimensions: activity, alone time, training commitment, medical-care capacity, and exercise planning. The dog profile's documented incompatibilities and availability are eligibility checks, not score deductions. Unknown pet compatibility is surfaced for staff review rather than treated as a negative. The remaining adopter answers (housing, backup support, experience, grooming, settling-in, costs, and introductions) appear as planning prompts; they do not silently change the numerical ranking because the current dog records do not contain reliable corresponding data. The profile view displays the weighted score breakdown. These are prototype rules and must be reviewed with shelter staff before use with real dogs.
